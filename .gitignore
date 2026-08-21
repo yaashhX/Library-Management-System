@@ -3,6 +3,14 @@ __pycache__/
 *.py[codz]
 *$py.class
 
+# Database files
+*.db
+*.sqlite3
+
+# Test artifacts
+library.db
+test.db
+
 # C extensions
 *.so
 
