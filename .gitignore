@@ -144,6 +144,7 @@ celerybeat.pid
 
 # Environments
 .env
+.env.*
 .envrc
 .venv
 env/
@@ -151,6 +152,18 @@ venv/
 ENV/
 env.bak/
 venv.bak/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+Thumbs.db
+
+# Logs
+*.log
+
+# Node (in case frontend adds npm later)
+node_modules/
+npm-debug.log*
 
 # Spyder project settings
 .spyderproject

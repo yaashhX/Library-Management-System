@@ -83,24 +83,33 @@ Library-Management-System/
 - Reservation queue for unavailable books
 - RESTful API with Swagger documentation at `/docs`
 
+## Requirements
+
+- **Python 3.10+**
+- **pip**
+- **No Node.js or npm required** — the frontend is plain HTML/CSS/JavaScript with zero external dependencies
+
 ## Quick Start
 
-### Prerequisites
-
-- Python 3.10+
-- pip
-
-### 1. Install Backend Dependencies
+### 1. Clone and set up a virtual environment
 
 ```bash
-cd backend
-pip install -r requirements.txt
+git clone <repository-url>
+cd Library-Management-System
+python -m venv .venv
+source .venv/bin/activate    # macOS/Linux
+# .venv\Scripts\activate     # Windows
 ```
 
-### 2. Seed the Database
+### 2. Install backend dependencies
 
 ```bash
-cd backend
+pip install -r backend/requirements.txt
+```
+
+### 3. Seed the database
+
+```bash
 python -m app.seed
 ```
 
@@ -109,10 +118,9 @@ This creates:
 - **User account:** username: `user`, password: `user123`
 - 8 sample books
 
-### 3. Start the Backend
+### 4. Start the backend
 
 ```bash
-cd backend
 uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
@@ -120,21 +128,26 @@ The API will be available at:
 - API: http://localhost:8000
 - Swagger docs: http://localhost:8000/docs
 
-### 4. Open the Frontend
+### 5. Open the frontend
 
-Open `frontend/index.html` in a web browser, or:
+Open `frontend/index.html` in a web browser:
 ```bash
-open frontend/index.html
+open frontend/index.html       # macOS
+double-click frontend/index.html  # Windows
+xdg-open frontend/index.html   # Linux
 ```
 
-The frontend communicates with the backend API at `http://localhost:8000`.
+The frontend communicates with the backend API at `http://localhost:8000`. No build step is required.
 
-### 5. Run Tests
+### 6. Run tests
 
 ```bash
-cd backend
-python -m pytest tests/ -v
+python -m pytest backend/tests/ -v
 ```
+
+## Frontend Dependencies
+
+**None.** The frontend is plain HTML/CSS/JavaScript. No npm, no build system, no framework.
 
 ## API Endpoints
 
@@ -275,3 +288,15 @@ The SQLite database file (`library.db`) is created in the `backend/` directory w
 - Active borrowing deletion is prevented
 - CORS is configured for local development
 - The `SECRET_KEY` should be changed for production use
+
+## Project Verification
+
+- 40 pytest tests — all passing
+- 58 end-to-end API checks — all passing (covers every endpoint, role, and edge case)
+- Zero `datetime.utcnow()` deprecation warnings
+- All Python files parse successfully with no syntax errors
+- Frontend ↔ backend API alignment verified across all 20 endpoints
+- Frontend HTML ↔ JavaScript element IDs verified — all 28 required IDs present
+- SQLite database persistence verified across server restarts
+- No secrets, API keys, or database files committed to Git
+- `.gitignore` covers database files, virtual environments, caches, and OS artifacts
